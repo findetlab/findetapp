@@ -136,29 +136,51 @@
                         <li><strong>Best For:</strong> Users who want convenient, secure access to the app without typing credentials</li>
                     </ul>
 
+                    <h4>☁️ Google Drive Access (Optional — Email Sync via <code>drive.file</code>)</h4>
+                    <p><strong>Why It's Useful:</strong> Some banks skip SMS alerts for low-value transactions (such as ₹500 and below) while still sending email alerts. If you opt in, FinDet can read a single JSON bridge file (<code>expense_bridge.json</code>) in your own Google Drive populated by a Google Apps Script running privately in your own Google account.</p>
+                    <ul>
+                        <li><strong>Google Scope Requested:</strong> Exclusively <code>https://www.googleapis.com/auth/drive.file</code> (non-sensitive scope)</li>
+                        <li><strong>Strictly Scoped Access:</strong> FinDet can ONLY create and read the single <code>expense_bridge.json</code> file it creates—it CANNOT view, edit, or delete any other files in your Google Drive, and it NEVER accesses your Gmail inbox</li>
+                        <li><strong>Data Imported:</strong> Financial alerts parsed by your personal script (transactions, credit card statements, credit due payments, and cashbacks)</li>
+                        <li><strong>Data Storage &amp; Privacy:</strong> Downloaded records are stored locally in your device's encrypted database. FinDet operates zero external servers and never transmits, shares, or sells your Google Drive data</li>
+                        <li><strong>Your Control:</strong> Disabled by default. You can disconnect anytime inside FinDet Settings, revoke access from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a> page, or delete <code>expense_bridge.json</code> directly from Google Drive</li>
+                    </ul>
+
                     <h3>2C. Other Permissions (System Requirements)</h3>
                     <ul>
-                        <li><strong>Internet & Network State:</strong> Used for limited app update checks and user-initiated external links only. Core financial tracking functionality works 100% offline.</li>
-                        <li><strong>Wake Lock & Battery Optimization:</strong> Ensures SMS monitoring and widget updates work reliably in the background</li>
+                        <li><strong>Internet &amp; Network State:</strong> Used for limited app update checks, user-initiated external links, and—only if you explicitly opt into Email Sync—direct communication between your device and your own Google Drive (<code>expense_bridge.json</code>). Core financial tracking works 100% offline.</li>
+                        <li><strong>Wake Lock &amp; Battery Optimization:</strong> Ensures SMS monitoring, optional Drive sync, and widget updates work reliably in the background</li>
                         <li><strong>Boot Completed:</strong> Restarts SMS monitoring after device reboot (optional, for convenience)</li>
                     </ul>
 
-                    <h3>Internet Access — App Updates</h3>
-                    <p>FinDet uses internet access only for limited, transparent purposes such as checking whether a newer version of the app is available on the Play Store and opening external links that you explicitly choose to open. All core financial tracking, SMS/RCS parsing, receipt handling, and local storage remain on your device.</p>
+                    <h3>Internet Access — App Updates &amp; Optional Email Sync</h3>
+                    <p>FinDet uses internet access only for limited, transparent purposes: checking whether a newer version of the app is available on the Play Store, opening external links you choose, and—strictly if you enable optional Email Sync—reading your app-created <code>expense_bridge.json</code> file directly from your own Google Drive. All core financial tracking, SMS/RCS parsing, receipt handling, and local storage remain on your device.</p>
 
                     <h4>App Update Checks</h4>
                     <ul>
-                        <li>If a newer release version exists.</li>
+                        <li>Checks only if a newer release version exists.</li>
                         <li>Update checks do not collect or transmit your SMS, transaction histories, or any personal identifiers.</li>
                         <li>You control updates — the app will not download or install updates without your action through the Play Store.</li>
                     </ul>
 
-                    <p><strong>Assurance:</strong> Internet access is not used to upload your financial data, SMS/RCS content, or receipt images to external servers. Sensitive financial data remains on your device.</p>
+                    <p><strong>Assurance:</strong> Internet access is never used to upload your financial data, SMS/RCS content, or receipt images to FinDet servers or third-party servers. Sensitive financial data stays on your device (and, if you opt into Email Sync, inside your own private Google Drive).</p>
 
                     <h3>2D. The Bottom Line</h3>
                     <p><strong>Without These Permissions:</strong> You can still use FinDet, but you'll need to manually enter every transaction.</p>
                     <p><strong>With These Permissions:</strong> FinDet becomes a powerful automated expense tracker that saves you time and provides deep insights into your spending.</p>
                     <p><strong>Our Guarantee:</strong> <strong>We read SMS data ONLY from financial institutions - NOT personal SMS messages. ALL your financial data stays on your device. NOTHING ever leaves your device.</strong> We NEVER share, sell, or transmit your transactions, SMS messages, or receipt images to any third party. Complete transparency, always.</p>
+                </section>
+
+                <section class="legal-section" id="google-api-disclosure">
+                    <h2>Google Drive Integration &amp; Google API User Data Policy</h2>
+                    <p>FinDet offers an <strong>optional, opt-in Email Sync</strong> feature powered by Google Drive. If you do not enable this feature, FinDet never connects to Google services.</p>
+                    <ul>
+                        <li><strong>Data Accessed:</strong> FinDet requests only the <code>https://www.googleapis.com/auth/drive.file</code> scope to create and read a single bridge file (<code>expense_bridge.json</code>) in your personal Google Drive. FinDet cannot access any other Drive files and does not request Gmail permissions.</li>
+                        <li><strong>Data Usage:</strong> The contents of <code>expense_bridge.json</code> (structured financial alerts for bank/card/wallet transactions, credit card statements, credit due payments, and cashbacks written by your own personal Google Apps Script) are read solely to import and deduplicate entries into FinDet's local on-device database.</li>
+                        <li><strong>Data Storage &amp; Sharing:</strong> All imported financial data is stored locally on your device. FinDet has no backend servers and does <strong>not</strong> transfer, sell, or share Google user data with third parties, advertisers, data brokers, or AI/ML training models.</li>
+                        <li><strong>Data Retention &amp; Deletion:</strong> Imported records stay on your device until you delete them or uninstall FinDet. You can stop syncing anytime via <em>FinDet Settings → Email Sync → Disable &amp; Disconnect</em>, delete <code>expense_bridge.json</code> from your Google Drive, and revoke FinDet's access via your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a>.</li>
+                    </ul>
+                    <p><strong>Google Limited Use Compliance:</strong> FinDet's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
                 </section>
 
                 <section class="legal-section">
@@ -296,6 +318,17 @@
                         <summary><strong>How do I delete all my data?</strong></summary>
                         <p>Go to Menu → Settings → Clear All Data, or simply uninstall the app. All data is stored locally, so this removes everything.</p>
                     </details>
+
+                    <h3>About Optional Email Sync (Google Drive)</h3>
+                    <details>
+                        <summary><strong>Does FinDet read my Gmail inbox or access my other Google Drive files?</strong></summary>
+                        <p>No. FinDet never requests Gmail access and never connects to your inbox. It uses only Google's restricted-to-file <code>drive.file</code> permission, which limits access strictly to the single <code>expense_bridge.json</code> file created by FinDet in your own Drive.</p>
+                    </details>
+
+                    <details>
+                        <summary><strong>How do I disable Email Sync and revoke Google Drive access?</strong></summary>
+                        <p>Go to Settings → Email Sync → Disable &amp; Disconnect inside FinDet. You can also revoke permission anytime in your Google Account under Security → Third-party apps &amp; services, and delete <code>expense_bridge.json</code> from your Google Drive. Your local transactions remain untouched.</p>
+                    </details>
                 </section>
 
                 <section class="legal-section">
@@ -333,7 +366,7 @@
                         <li>✓ All your financial data (transactions, accounts, SMS/RCS messages, balances, budgets) stays 100% local on your device</li>
                         <li>✓ <strong>ALL data stays on your device - NEVER leaves or gets transmitted</strong></li>
                         <li>✓ We do NOT share, sell, or transmit your financial data to any third party</li>
-                        <li>✓ We do NOT store your financial data on our servers or any cloud service</li>
+                        <li>✓ We operate NO backend servers and never store your financial data on developer-controlled cloud servers</li>
                         <li>✓ We process SMS and RCS messages entirely on your device</li>
                         <li>✓ <strong>ZERO network transmission of SMS or financial data</strong></li>
                         <li>✓ Your data is protected with bank-level encryption</li>
@@ -346,6 +379,7 @@
                         <li>✓ Camera access is used only when you choose to attach receipt images</li>
                         <li>✓ Notifications for reminders are optional and stored locally</li>
                         <li>✓ Optional biometric app access provides secure on-device authentication</li>
+                        <li>✓ Optional Google Drive access (<code>drive.file</code>) is disabled by default and limited strictly to the single <code>expense_bridge.json</code> file created by FinDet in your own Drive</li>
                     </ul>
 
                     <h3>Nothing Hidden:</h3>
